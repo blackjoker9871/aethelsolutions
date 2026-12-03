@@ -6,13 +6,14 @@ export interface NavItem {
 }
 
 export const NAV_ITEMS: NavItem[] = [
-  { id: "systems", label: "SYSTEMS", href: "/systems", code: "01" },
-  { id: "industries", label: "INDUSTRIES", href: "/industries", code: "02" },
-  { id: "work", label: "WORK", href: "/work", code: "03" },
-  { id: "about", label: "ABOUT", href: "/about", code: "04" },
+  { id: "works", label: "Works", href: "/work", code: "01" },
+  { id: "services", label: "Services", href: "/systems", code: "02" },
+  { id: "insights", label: "Insights", href: "/industries", code: "03" },
+  { id: "pricing", label: "Pricing", href: "/contact", code: "04" },
+  { id: "company", label: "Company", href: "/about", code: "05" },
 ];
 
 export const PRIMARY_CTA = {
-  label: "START A PROJECT",
+  label: "Hire Team",
   href: "/contact",
 };

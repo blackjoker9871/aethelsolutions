@@ -1,85 +1,33 @@
 "use client";
 
-import React, { useState } from "react";
-import dynamic from "next/dynamic";
-import { WorkHero } from "./WorkHero";
-import { ProjectFilterBar, ProjectFilterCategory } from "./ProjectFilterBar";
-import { FeaturedProjectCard } from "./FeaturedProjectCard";
-import { ProjectRadioWarehouse } from "./ProjectRadioWarehouse";
-import { ProjectPlantaris } from "./ProjectPlantaris";
-import { ProjectArchiveSection } from "./ProjectArchiveSection";
+import React from "react";
+import { getFeaturedProjects, getPublishedProjects } from "@/data/projects";
+import { WorkEditorialHero } from "./WorkEditorialHero";
+import { FeaturedWorkShowcase } from "./FeaturedWorkShowcase";
+import { WorkProjectIndex } from "./WorkProjectIndex";
+import { EngineeringApproachSection } from "./EngineeringApproachSection";
+import { WorkEnquiryCTA } from "./WorkEnquiryCTA";
 
-const ProjectDetailModal = dynamic(
-  () => import("./ProjectDetailModal").then((mod) => mod.ProjectDetailModal),
-  { ssr: false }
-);
-
-export const WorkPageContent: React.FC = () => {
-  const [activeFilter, setActiveFilter] = useState<ProjectFilterCategory>("ALL");
-  const [modalProjectId, setModalProjectId] = useState<string | null>(null);
-
-  // Determine visibility of projects based on filter
-  const showMLHospital =
-    activeFilter === "ALL" ||
-    activeFilter === "HEALTHCARE" ||
-    activeFilter === "SOFTWARE" ||
-    activeFilter === "AUTOMATION" ||
-    activeFilter === "BUSINESS SYSTEMS";
-
-  const showRadioWarehouse =
-    activeFilter === "ALL" ||
-    activeFilter === "AUTOMOTIVE" ||
-    activeFilter === "SOFTWARE" ||
-    activeFilter === "BUSINESS SYSTEMS";
-
-  const showPlantaris =
-    activeFilter === "ALL" ||
-    activeFilter === "AI" ||
-    activeFilter === "COMPUTER VISION" ||
-    activeFilter === "SOFTWARE";
+export function WorkPageContent() {
+  const featuredProjects = getFeaturedProjects();
+  const allProjects = getPublishedProjects();
 
   return (
-    <>
-      {/* 1. Archive Hero */}
-      <WorkHero onSelectProject={(id) => setModalProjectId(id)} />
+    <div className="w-full bg-[#eef0f2] text-[#1a1a1a]">
+      {/* 1. Editorial hero introduction */}
+      <WorkEditorialHero />
 
-      {/* 2. Tactile Project Filter */}
-      <ProjectFilterBar
-        activeFilter={activeFilter}
-        onFilterChange={setActiveFilter}
-      />
+      {/* 2. Featured projects */}
+      <FeaturedWorkShowcase projects={featuredProjects} />
 
-      {/* 3. Featured & Active Case Studies */}
-      <div className="space-y-4">
-        {showMLHospital && (
-          <FeaturedProjectCard
-            onOpenDetail={() => setModalProjectId("ml-hospital")}
-          />
-        )}
+      {/* 3 & 4. Complete project index + interactive category filters */}
+      <WorkProjectIndex projects={allProjects} />
 
-        {showRadioWarehouse && (
-          <ProjectRadioWarehouse
-            onOpenDetail={() => setModalProjectId("radio-warehouse")}
-          />
-        )}
+      {/* 5. Our engineering approach */}
+      <EngineeringApproachSection />
 
-        {showPlantaris && (
-          <ProjectPlantaris
-            onOpenDetail={() => setModalProjectId("plantaris")}
-          />
-        )}
-      </div>
-
-      {/* 4. Project Archive (Coming to the Archive) */}
-      <ProjectArchiveSection />
-
-      {/* 5. Deep-Dive Case Study Journal Modal (Lazy-loaded) */}
-      {modalProjectId && (
-        <ProjectDetailModal
-          projectId={modalProjectId}
-          onClose={() => setModalProjectId(null)}
-        />
-      )}
-    </>
+      {/* 6. Final project enquiry CTA */}
+      <WorkEnquiryCTA />
+    </div>
   );
-};
+}

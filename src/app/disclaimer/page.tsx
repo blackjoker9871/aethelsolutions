@@ -13,7 +13,7 @@ export const metadata: Metadata = constructMetadata({
 export default function DisclaimerPage() {
   return (
     <LegalPageLayout
-      title="DISCLAIMER"
+      title="Disclaimer"
       subtitle="Important operational disclaimers regarding website content, current capabilities vs. conceptual research, and artificial intelligence systems."
       lastUpdated="OCTOBER 2024"
       sections={DISCLAIMER_SECTIONS}

@@ -1,0 +1,128 @@
+"use client";
+
+import React, { useState, useEffect } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+
+const NAV_LINKS = [
+  { label: "Projects", href: "/work" },
+  { label: "About", href: "/about" },
+];
+
+export function SpartanNavbar() {
+  const pathname = usePathname();
+  const [scrolled, setScrolled] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 15);
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  return (
+    <>
+      {/* ✦ FULL-WIDTH TOP BAR: SOLID BACKGROUND SO NO CONTENT EVER SHOWS BEHIND IT ✦ */}
+      <header
+        className={`fixed top-0 inset-x-0 z-50 w-full bg-[#eef0f2] border-b border-black/[0.08] transition-shadow duration-300 ${
+          scrolled ? "shadow-[0_4px_20px_rgba(0,0,0,0.04)]" : ""
+        }`}
+      >
+        <div className="w-full max-w-7xl mx-auto px-5 sm:px-10 lg:px-14 h-16 sm:h-20 flex items-center justify-between">
+          {/* LEFT: BRAND / LOGO */}
+          <Link
+            href="/"
+            className="flex items-center group select-none shrink-0"
+            aria-label="Aethelsolutions Private Limited Home"
+          >
+            <img
+              src="/images/aethel-logo-mono.png"
+              alt="Aethel"
+              width={428}
+              height={526}
+              className="h-9 sm:h-11 w-auto object-contain opacity-95 group-hover:opacity-100 transition-opacity"
+            />
+          </Link>
+
+          {/* CENTER: DESKTOP NAVIGATION LINKS */}
+          <nav className="hidden md:flex items-center gap-1.5 lg:gap-2" aria-label="Primary Navigation">
+            {NAV_LINKS.map((link) => {
+              const isActive =
+                (link.href === "/work" &&
+                  (pathname?.startsWith("/work") || pathname?.startsWith("/projects"))) ||
+                (link.href === "/about" && pathname?.startsWith("/about"));
+              return (
+                <Link
+                  key={link.label}
+                  href={link.href}
+                  className={`text-[13.5px] lg:text-[14px] font-medium px-3.5 py-1.5 rounded-full transition-all ${
+                    isActive
+                      ? "bg-[#1a1a1a] text-white"
+                      : "text-neutral-600 hover:text-black hover:bg-black/[0.04]"
+                  }`}
+                >
+                  {link.label}
+                </Link>
+              );
+            })}
+          </nav>
+
+          {/* RIGHT: CTA BUTTON & MOBILE TOGGLE */}
+          <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-1.5 sm:gap-2 bg-[#1a1a1a] hover:bg-black text-white px-3.5 sm:px-5 py-1.5 sm:py-2 rounded-full text-[12.5px] sm:text-[13.5px] font-semibold whitespace-nowrap transition-all shadow-xs hover:shadow-md group cursor-pointer"
+            >
+              <span className="text-[10px] text-white/80 group-hover:scale-110 transition-transform">
+                ✦
+              </span>
+              <span>Start Project</span>
+            </Link>
+
+            {/* Mobile Hamburger Toggle */}
+            <button
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              className="md:hidden flex flex-col justify-center items-center w-9 h-9 rounded-full bg-white border border-black/[0.08] p-2 text-neutral-800 transition-colors"
+              aria-label="Toggle navigation menu"
+            >
+              <span
+                className={`w-3.5 h-0.5 bg-neutral-900 rounded-full transition-transform ${
+                  mobileMenuOpen ? "rotate-45 translate-y-1" : "-translate-y-0.5"
+                }`}
+              />
+              <span
+                className={`w-3.5 h-0.5 bg-neutral-900 rounded-full transition-opacity my-0.5 ${
+                  mobileMenuOpen ? "opacity-0" : "opacity-100"
+                }`}
+              />
+              <span
+                className={`w-3.5 h-0.5 bg-neutral-900 rounded-full transition-transform ${
+                  mobileMenuOpen ? "-rotate-45 -translate-y-1" : "translate-y-0.5"
+                }`}
+              />
+            </button>
+          </div>
+        </div>
+
+        {/* ✦ MOBILE MENU DROPDOWN (FULL WIDTH SLIDE-DOWN) ✦ */}
+        {mobileMenuOpen && (
+          <div className="md:hidden w-full border-t border-black/[0.06] bg-[#eef0f2] px-6 py-6 flex flex-col gap-4 animate-in fade-in slide-in-from-top-2 duration-200">
+            {NAV_LINKS.map((link) => (
+              <Link
+                key={link.label}
+                href={link.href}
+                onClick={() => setMobileMenuOpen(false)}
+                className="text-[17px] font-medium text-neutral-700 hover:text-black py-1 transition-colors"
+              >
+                {link.label}
+              </Link>
+            ))}
+          </div>
+        )}
+      </header>
+    </>
+  );
+}

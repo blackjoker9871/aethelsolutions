@@ -1,37 +1,51 @@
 import type { Metadata } from "next";
-import { Navbar } from "@/components/Navbar";
 import { WorkPageContent } from "@/components/work-page/WorkPageContent";
-import { Footer } from "@/components/Footer";
+import { WorkStudioFooter } from "@/components/work-page/WorkStudioFooter";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { constructMetadata, getBreadcrumbSchema, getCaseStudiesSchema } from "@/lib/seo";
+import { constructMetadata, getBreadcrumbSchema, SITE_CONFIG } from "@/lib/seo";
+import { getPublishedProjects } from "@/data/projects";
 
 export const metadata: Metadata = constructMetadata({
-  title: "Work — Systems We've Engineered | Aethel",
+  title: "Work & Case Studies — Systems Engineered | Aethelsolutions Private Limited",
   description:
-    "Explore Aethel case studies across healthcare, automotive and AI-powered computer vision.",
+    "Selected work, custom software systems, AI automation agents, computer vision R&D, and digital experiences engineered by Aethelsolutions Private Limited.",
   path: "/work",
   keywords: [
-    "AI engineering case studies",
-    "healthcare patient stream system",
-    "automotive parts inventory engine",
-    "industrial computer vision pipeline",
-    "custom software development case studies",
+    "Aethel Solutions work",
+    "custom software case studies",
+    "AI automation systems",
+    "computer vision engineering",
+    "business systems ERP",
   ],
 });
 
 export default function WorkPage() {
+  const projects = getPublishedProjects();
   const breadcrumbSchema = getBreadcrumbSchema([
     { name: "Home", url: "/" },
     { name: "Work", url: "/work" },
   ]);
-  const caseStudiesSchema = getCaseStudiesSchema();
+  const portfolioSchema = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: "Aethelsolutions Private Limited — Selected Work & Case Studies",
+    url: `${SITE_CONFIG.url}/work`,
+    mainEntity: {
+      "@type": "ItemList",
+      itemListElement: projects.map((project, idx) => ({
+        "@type": "ListItem",
+        position: idx + 1,
+        name: project.title,
+        url: `${SITE_CONFIG.url}/work/${project.slug}`,
+      })),
+    },
+  };
 
   return (
-    <main id="main-content" className="relative min-h-screen bg-[#F7F6F2] text-[#17152F] flex flex-col justify-between overflow-x-hidden">
-      <JsonLd data={[breadcrumbSchema, caseStudiesSchema]} />
-      <Navbar />
+    <main id="main-content" className="relative min-h-screen bg-[#eef0f2] text-[#1a1a1a]">
+      <JsonLd data={[breadcrumbSchema, portfolioSchema]} />
       <WorkPageContent />
-      <Footer />
+      <WorkStudioFooter />
     </main>
   );
 }

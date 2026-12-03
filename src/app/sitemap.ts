@@ -1,8 +1,15 @@
 import type { MetadataRoute } from "next";
 import { SITE_CONFIG } from "@/lib/seo";
+import { getPublishedProjects } from "@/data/projects";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const currentDate = new Date().toISOString();
+  const projectRoutes = getPublishedProjects().map((project) => ({
+    url: `${SITE_CONFIG.url}/work/${project.slug}`,
+    lastModified: currentDate,
+    changeFrequency: "monthly" as const,
+    priority: 0.8,
+  }));
 
   const routes = [
     {
@@ -79,5 +86,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ];
 
-  return routes;
+  return [...routes, ...projectRoutes];
 }

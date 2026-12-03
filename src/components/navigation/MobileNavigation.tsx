@@ -65,15 +65,12 @@ export const MobileNavigation: React.FC<{
           analytics.trackNavigation("/", "mobile_menu");
           onClose();
         }}
-        className="flex items-center gap-2.5 select-none cursor-pointer py-1"
+        className="group select-none cursor-pointer flex items-center py-1"
         aria-label="Aethel Solutions Home"
       >
-        <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-[#6D4AFF] to-[#5332DB] text-white flex items-center justify-center font-mono font-bold text-xs shadow-sm">
-          Æ
+        <div className="h-7 px-3 rounded-full border-2 border-black bg-white flex items-center justify-center">
+          <span className="font-extrabold text-[11px] tracking-wider text-black">ÆTHEL</span>
         </div>
-        <span className="font-extrabold tracking-tight text-base text-[#17152F]">
-          Aethel
-        </span>
       </Link>
 
       {/* Tactile Menu Toggle Button */}

@@ -13,7 +13,7 @@ export const metadata: Metadata = constructMetadata({
 export default function CookiePolicyPage() {
   return (
     <LegalPageLayout
-      title="COOKIE POLICY"
+      title="Cookie Policy"
       subtitle="Information regarding the usage of cookies, storage tokens, and telemetry on the Aethel Solutions website."
       lastUpdated="OCTOBER 2024"
       sections={COOKIE_POLICY_SECTIONS}

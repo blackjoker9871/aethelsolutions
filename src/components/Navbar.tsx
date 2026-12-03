@@ -20,7 +20,7 @@ export const Navbar: React.FC = () => {
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 flex items-center justify-center ${
         scrolled || mobileMenuOpen
-          ? "py-3 bg-[#F7F6F2]/95 backdrop-blur-md shadow-[0_4px_24px_rgba(23,21,47,0.06)] border-b border-[#EEEAFF]"
+          ? "py-3 bg-[#F4F4F1]/90 backdrop-blur-md shadow-xs border-b border-black/5"
           : "py-5 bg-transparent"
       }`}
     >
