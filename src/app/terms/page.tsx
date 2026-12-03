@@ -13,7 +13,7 @@ export const metadata: Metadata = constructMetadata({
 export default function TermsPage() {
   return (
     <LegalPageLayout
-      title="TERMS & CONDITIONS"
+      title="Terms & Conditions"
       subtitle="These Terms govern your use of the Aethel website and the provision of services by AETHELSOLUTIONS PRIVATE LIMITED."
       lastUpdated="OCTOBER 2024"
       sections={TERMS_SECTIONS}

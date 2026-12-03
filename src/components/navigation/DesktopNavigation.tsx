@@ -3,7 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowUpRight } from "lucide-react";
+import { Sparkle } from "lucide-react";
 import { NAV_ITEMS, PRIMARY_CTA } from "./navigationConfig";
 import { analytics } from "@/lib/analytics";
 
@@ -15,34 +15,22 @@ export const DesktopNavigation: React.FC<{
   return (
     <div className="hidden md:flex items-center justify-between w-full max-w-7xl mx-auto px-6 sm:px-8">
       
-      {/* ✦ 1. BRAND MONOGRAM & NAME (LEFT) ✦ */}
+      {/* ✦ 1. BRAND OBLONG PILL LOGO (LEFT) ✦ */}
       <Link
         href="/"
         onClick={() => analytics.trackNavigation("/", "navbar")}
-        className="flex items-center gap-3 group select-none cursor-pointer rounded-xl p-1"
-        aria-label="Aethel Solutions Home"
+        className="group select-none cursor-pointer flex items-center gap-2.5"
+        aria-label="Aethel Home"
       >
-        <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#6D4AFF] to-[#5332DB] text-white flex items-center justify-center font-mono font-bold text-sm tracking-tighter shadow-[0_4px_14px_rgba(109,74,255,0.35)] transition-transform duration-300 group-hover:scale-105 border border-white/40">
-          Æ
-        </div>
-        <div className="flex flex-col">
-          <span className="font-extrabold tracking-tight text-[15px] text-[#17152F] group-hover:text-[#6D4AFF] transition-colors">
-            Aethel
-          </span>
-          <span className="text-[10px] tracking-wider text-[#6D4AFF] font-mono font-medium uppercase">
-            SYSTEMS LAB
-          </span>
+        <div className="h-8 px-3.5 rounded-full border-[2.5px] border-black bg-white flex items-center justify-center shadow-xs transition-transform duration-300 group-hover:scale-105">
+          <span className="font-extrabold text-xs tracking-wider text-black">ÆTHEL</span>
         </div>
       </Link>
 
-      {/* ✦ 2. CENTER FLOATING NEOMORPHIC NAVIGATION TRAY ✦ */}
+      {/* ✦ 2. CENTER FLOATING PILL NAVIGATION TRAY ✦ */}
       <nav
         aria-label="Global Navigation"
-        className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full transition-all duration-300 ${
-          scrolled
-            ? "neu-flat shadow-[0_4px_16px_rgba(23,21,47,0.06)] border border-[#EEEAFF]"
-            : "neu-inset border border-[#EEEAFF]/60"
-        }`}
+        className="flex items-center gap-7 px-7 py-2.5 rounded-full bg-white/95 backdrop-blur-md border border-black/5 shadow-[0_2px_16px_rgba(0,0,0,0.04)] transition-all duration-300"
       >
         {NAV_ITEMS.map((item) => {
           const isActive = pathname === item.href;
@@ -53,42 +41,31 @@ export const DesktopNavigation: React.FC<{
               href={item.href}
               onClick={() => analytics.trackNavigation(item.href, "navbar")}
               aria-current={isActive ? "page" : undefined}
-              className={`relative px-4 py-1.5 rounded-full font-mono text-xs font-bold tracking-wider transition-all duration-200 select-none ${
+              className={`text-[13px] font-medium transition-colors select-none ${
                 isActive
-                  ? "bg-[#EEEAFF] text-[#6D4AFF] shadow-sm border border-[#6D4AFF]/20"
-                  : "text-[#17152F]/75 hover:text-[#6D4AFF] hover:bg-white/60"
+                  ? "text-black font-semibold"
+                  : "text-neutral-500 hover:text-black"
               }`}
             >
-              <span>{item.label}</span>
-              {isActive && (
-                <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-[#6D4AFF]" aria-hidden="true" />
-              )}
+              {item.label}
             </Link>
           );
         })}
       </nav>
 
-      {/* ✦ 3. PRIMARY CTA BUTTON (RIGHT) ✦ */}
+      {/* ✦ 3. HIRE TEAM PILL (RIGHT) ✦ */}
       <div className="flex items-center gap-3">
         <Link
           href={PRIMARY_CTA.href}
           onClick={() => analytics.trackCTA(PRIMARY_CTA.label, "navbar", PRIMARY_CTA.href)}
-          aria-current={pathname === "/contact" ? "page" : undefined}
-          className={`group relative inline-flex items-center justify-center gap-2 px-5 py-2.5 text-xs font-mono font-bold tracking-wider rounded-full transition-all duration-200 select-none cursor-pointer ${
-            pathname === "/contact"
-              ? "neu-button-violet text-white shadow-[0_4px_16px_rgba(109,74,255,0.4)] scale-105"
-              : "neu-button-light text-[#17152F] hover:text-[#6D4AFF] hover:border-[#6D4AFF]/40"
-          }`}
+          className="group inline-flex items-center gap-2.5 pl-1.5 pr-4 py-1.5 rounded-full bg-white/95 backdrop-blur-md border border-black/5 shadow-[0_2px_16px_rgba(0,0,0,0.04)] hover:shadow-md transition-all select-none cursor-pointer"
         >
-          <span>{PRIMARY_CTA.label}</span>
-          <ArrowUpRight
-            className={`w-3.5 h-3.5 transition-transform duration-200 ${
-              pathname === "/contact"
-                ? "text-white"
-                : "text-[#6D4AFF] group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-            }`}
-            aria-hidden="true"
-          />
+          <div className="w-7 h-7 rounded-lg bg-black text-white flex items-center justify-center transition-transform group-hover:scale-105">
+            <span className="w-2 h-2 rounded-full bg-white" />
+          </div>
+          <span className="text-[13px] font-semibold text-black tracking-tight">
+            {PRIMARY_CTA.label}
+          </span>
         </Link>
       </div>
 

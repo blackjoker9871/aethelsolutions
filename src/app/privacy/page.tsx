@@ -13,7 +13,7 @@ export const metadata: Metadata = constructMetadata({
 export default function PrivacyPage() {
   return (
     <LegalPageLayout
-      title="PRIVACY POLICY"
+      title="Privacy Policy"
       subtitle="Your privacy matters to us. This Privacy Policy explains how AETHELSOLUTIONS PRIVATE LIMITED collects, uses, stores and protects information when you interact with our website and services."
       lastUpdated="OCTOBER 2024"
       sections={PRIVACY_POLICY_SECTIONS}

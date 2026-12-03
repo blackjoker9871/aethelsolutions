@@ -29,6 +29,7 @@ interface MetadataOptions {
   path?: string;
   keywords?: string[];
   noIndex?: boolean;
+  image?: string;
 }
 
 export function constructMetadata({
@@ -37,9 +38,18 @@ export function constructMetadata({
   path = "",
   keywords,
   noIndex = false,
+  image,
 }: MetadataOptions): Metadata {
   const cleanPath = path ? (path.startsWith("/") ? path : `/${path}`) : "";
   const canonicalUrl = `${SITE_CONFIG.url}${cleanPath}`;
+  const ogImageUrl = image
+    ? image.startsWith("http")
+      ? image
+      : `${SITE_CONFIG.url}${image.startsWith("/") ? image : `/${image}`}`
+    : `${SITE_CONFIG.url}/opengraph-image`;
+  const twitterImageUrl = image
+    ? ogImageUrl
+    : `${SITE_CONFIG.url}/twitter-image`;
 
   return {
     title,
@@ -61,10 +71,10 @@ export function constructMetadata({
       type: "website",
       images: [
         {
-          url: `${SITE_CONFIG.url}/opengraph-image`,
+          url: ogImageUrl,
           width: 1200,
           height: 630,
-          alt: `${SITE_CONFIG.name} — AI Engineering & Business Systems`,
+          alt: `${title} — ${SITE_CONFIG.name}`,
         },
       ],
     },
@@ -72,7 +82,7 @@ export function constructMetadata({
       card: "summary_large_image",
       title,
       description,
-      images: [`${SITE_CONFIG.url}/twitter-image`],
+      images: [twitterImageUrl],
     },
     robots: {
       index: !noIndex,

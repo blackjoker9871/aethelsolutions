@@ -13,7 +13,7 @@ export const metadata: Metadata = constructMetadata({
 export default function GrievancePage() {
   return (
     <LegalPageLayout
-      title="GRIEVANCE & CUSTOMER SUPPORT"
+      title="Grievance & Customer Support"
       subtitle="Customer support procedures, dispute resolution framework, and grievance escalation mechanism for AETHELSOLUTIONS PRIVATE LIMITED."
       lastUpdated="OCTOBER 2024"
       sections={GRIEVANCE_SECTIONS}
