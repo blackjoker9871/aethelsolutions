@@ -1,7 +1,10 @@
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import { SpartanNavbar } from "@/components/navigation/SpartanNavbar";
 import { SmoothScroll } from "@/components/navigation/SmoothScroll";
 import "./globals.css";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Aethelsolutions Private Limited // Scale Your Ideas. Build with AI.",
@@ -25,6 +28,9 @@ export default function RootLayout({
   return (
     <html lang="en" className="antialiased light">
       <body className="min-h-screen overflow-x-clip bg-[#eef0f2] text-[#1a1a1a]">
+        <Script id="scroll-top-on-refresh" strategy="beforeInteractive">
+          {`try{if('scrollRestoration'in history){history.scrollRestoration='manual';}window.scrollTo(0,0);}catch(e){}`}
+        </Script>
         <SmoothScroll />
         {/* Fixed Top Full-Width Navbar */}
         <SpartanNavbar />

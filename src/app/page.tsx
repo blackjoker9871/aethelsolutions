@@ -3,6 +3,7 @@ import { SpartanHero } from "@/components/spartan/SpartanHero";
 import { ArchitectureShowcase } from "@/components/spartan/ArchitectureShowcase";
 import { CapabilitiesDirectory } from "@/components/spartan/CapabilitiesDirectory";
 import { WhyAutomationSection } from "@/components/spartan/WhyAutomationSection";
+import { TeamGridSection } from "@/components/shared/TeamGridSection";
 import { RoiSimulatorSection } from "@/components/spartan/RoiSimulatorSection";
 import { StudioFooter } from "@/components/navigation/StudioFooter";
 
@@ -26,10 +27,13 @@ export default function Home() {
       {/* 4. Why We Need Automation (Left Visual / Right Narrative) */}
       <WhyAutomationSection />
 
-      {/* 5. Business Case ROI Simulator Widget */}
+      {/* 5. Leadership & Engineering Core */}
+      <TeamGridSection id="team" eyebrow="// LEADERSHIP & ENGINEERING" borderVariant="both" />
+
+      {/* 6. Business Case ROI Simulator Widget */}
       <RoiSimulatorSection />
 
-      {/* 6. Studio Footer */}
+      {/* 7. Studio Footer */}
       <StudioFooter />
     </main>
   );
