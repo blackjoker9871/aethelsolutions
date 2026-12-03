@@ -35,15 +35,16 @@ export function SpartanNavbar() {
           {/* LEFT: BRAND / LOGO */}
           <Link
             href="/"
-            className="flex items-center gap-2.5 sm:gap-3 group select-none min-w-0"
+            className="flex items-center group select-none shrink-0"
             aria-label="Aethelsolutions Private Limited Home"
           >
-            {/* Logo Emblem */}
-            <div className="shrink-0 w-[28px] sm:w-[34px] h-[16px] sm:h-[19px] rounded-full border-[3px] sm:border-[3.5px] border-[#1a1a1a] group-hover:border-black transition-colors" />
-            <span className="font-bold text-[14px] sm:text-[15px] tracking-tight text-[#1a1a1a] whitespace-nowrap">
-              <span className="sm:hidden">Aethelsolutions</span>
-              <span className="hidden sm:inline">Aethelsolutions Private Limited</span>
-            </span>
+            <img
+              src="/images/aethel-logo-mono.png"
+              alt="Aethel"
+              width={428}
+              height={526}
+              className="h-9 sm:h-11 w-auto object-contain opacity-95 group-hover:opacity-100 transition-opacity"
+            />
           </Link>
 
           {/* CENTER: DESKTOP NAVIGATION LINKS */}

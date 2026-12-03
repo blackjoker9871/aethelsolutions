@@ -26,8 +26,14 @@ export function StudioFooter() {
           {/* Brand & Direct Enquiry */}
           <div className="md:col-span-5 flex flex-col justify-between gap-6">
             <div>
-              <Link href="/" className="inline-flex items-center gap-3 group">
-                <div className="w-[34px] h-[19px] rounded-full border-[3.5px] border-[#1a1a1a] group-hover:border-black transition-colors shrink-0" />
+              <Link href="/" className="inline-flex items-center gap-3.5 group">
+                <img
+                  src="/images/aethel-logo-mono.png"
+                  alt="Aethel"
+                  width={428}
+                  height={526}
+                  className="h-10 w-auto object-contain shrink-0 opacity-95 group-hover:opacity-100 transition-opacity"
+                />
                 <div>
                   <div className="font-bold text-[15px] tracking-tight text-[#1a1a1a]">
                     Aethelsolutions Private Limited
