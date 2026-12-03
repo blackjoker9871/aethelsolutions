@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useRef } from "react";
+import Link from "next/link";
 import { useViewportVideo } from "@/hooks/useViewportVideo";
 
 interface CategoryPillar {
@@ -15,19 +16,19 @@ const CATEGORIES: CategoryPillar[] = [
     number: "01",
     title: "AI Automation Services",
     count: "7 Practices",
-    href: "#ai-automation",
+    href: "/work",
   },
   {
     number: "02",
     title: "Core IT & Software Engineering",
     count: "8 Practices",
-    href: "#core-it",
+    href: "/work",
   },
   {
     number: "03",
     title: "Advisory & Transformation",
     count: "2 Practices",
-    href: "#advisory",
+    href: "/contact",
   },
 ];
 
@@ -88,7 +89,7 @@ export function CapabilitiesDirectory() {
           {/* CLEAN MAIN CATEGORY HEADINGS ONLY */}
           <div className="w-full flex flex-col divide-y divide-black/[0.08] border-y border-black/[0.08]">
             {CATEGORIES.map((cat) => (
-              <a
+              <Link
                 key={cat.number}
                 href={cat.href}
                 className="py-4 sm:py-5 transition-all group flex items-center justify-between gap-4 cursor-pointer"
@@ -112,7 +113,7 @@ export function CapabilitiesDirectory() {
                     →
                   </span>
                 </div>
-              </a>
+              </Link>
             ))}
           </div>
         </div>
