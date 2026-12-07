@@ -52,7 +52,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     initials: "AT",
     name: "Athish",
     role: "Full Stack",
-    image: "/images/team/athish.jpg",
+    image: "/images/team/athish-v2.jpg",
   },
   {
     number: "07",
@@ -118,7 +118,7 @@ export function TeamGridSection({
             {/* Editorial Studio Group Photograph */}
             <div className="group relative aspect-[16/9] w-full rounded-[28px] overflow-hidden bg-[#eef0f2] border border-black/[0.08] shadow-[0_18px_40px_rgba(0,0,0,0.06)]">
               <Image
-                src="/images/team/team-group.jpg"
+                src="/images/team/team-group-v2.jpg"
                 alt="Aethel leadership and engineering team — Maria Shiju, Reshanth, Sudharsan, Annie, Athish, Kamalesh, and Vishanth"
                 fill
                 sizes="(max-width: 1280px) 100vw, 1280px"
