@@ -266,6 +266,7 @@ export function AboutPageContent() {
         eyebrow="// 03 LEADERSHIP & ENGINEERING"
         withReveal
         borderVariant="top"
+        variant="group"
       />
 
       {/* 5. CLOSING CTA */}
