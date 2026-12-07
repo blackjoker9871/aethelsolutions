@@ -17,6 +17,9 @@
 /.next/
 /out/
 
+# local enquiry storage
+/data/
+
 # production
 /build
 
