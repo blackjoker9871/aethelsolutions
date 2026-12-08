@@ -34,8 +34,8 @@ export default function RootLayout({
         <SmoothScroll />
         {/* Fixed Top Full-Width Navbar */}
         <SpartanNavbar />
-        {/* Main Content strictly starts below the navbar */}
-        <div className="pt-16 sm:pt-20 w-full min-h-screen flex flex-col">
+        {/* Main Content wrapper */}
+        <div className="w-full min-h-screen flex flex-col">
           {children}
         </div>
       </body>

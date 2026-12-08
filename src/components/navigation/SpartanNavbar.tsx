@@ -15,6 +15,7 @@ export function SpartanNavbar() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const isShowPage = pathname === "/";
   const isNutritionTheme = pathname?.startsWith("/nutrition");
 
   useEffect(() => {
@@ -26,8 +27,13 @@ export function SpartanNavbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  if (isShowPage) {
+    return null;
+  }
+
   return (
     <>
+      <div className="h-16 sm:h-20 w-full shrink-0" aria-hidden="true" />
       {/* ✦ FULL-WIDTH TOP BAR: SOLID BACKGROUND SO NO CONTENT EVER SHOWS BEHIND IT ✦ */}
       <header
         className={`fixed top-0 inset-x-0 z-50 w-full border-b transition-colors transition-shadow duration-300 ${

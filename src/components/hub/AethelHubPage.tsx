@@ -15,16 +15,25 @@ export function AethelHubPage() {
 
   return (
     <div
-      className="w-full min-h-[calc(100vh-4rem)] sm:min-h-[calc(100vh-5rem)] flex flex-col justify-between transition-colors duration-500 select-none"
+      className="w-full min-h-screen flex flex-col justify-between transition-colors duration-500 select-none"
       style={{ backgroundColor: active.palette.canvas, color: "#1a1a1a" }}
     >
       {/* MAIN SHOW STAGE */}
-      <section className="w-full max-w-7xl mx-auto px-6 sm:px-10 lg:px-14 pt-8 sm:pt-12 pb-8 flex-1 flex flex-col justify-center">
-        {/* Top Meta Bar */}
+      <section className="w-full max-w-7xl mx-auto px-6 sm:px-10 lg:px-14 pt-8 sm:pt-10 pb-8 flex-1 flex flex-col justify-center">
+        {/* Top Meta Bar with Brand Mark */}
         <div className="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-black/[0.08]">
-          <p className="text-[11px] sm:text-[12px] font-mono uppercase tracking-[0.16em] text-neutral-500 font-semibold">
-            // AETHEL HUB · CHOOSE AN INDUSTRY SITE
-          </p>
+          <div className="flex items-center gap-3">
+            <img
+              src="/images/aethel-logo-mono.png"
+              alt="Aethel"
+              width={428}
+              height={526}
+              className="h-8 w-auto object-contain opacity-95"
+            />
+            <p className="text-[11px] sm:text-[12px] font-mono uppercase tracking-[0.16em] text-neutral-500 font-semibold">
+              // AETHEL HUB · CHOOSE AN INDUSTRY SITE
+            </p>
+          </div>
           <span className="text-[11px] font-mono uppercase tracking-[0.14em] text-neutral-500">
             ACTIVE THEME: {active.palette.name.toUpperCase()}
           </span>
