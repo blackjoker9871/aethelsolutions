@@ -3,7 +3,9 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 
 const EXPLORE_LINKS = [
-  { label: "Home", href: "/" },
+  { label: "Aethel Hub", href: "/" },
+  { label: "IT & Consultancy", href: "/it-consultancy" },
+  { label: "Nutrition & Dietetics", href: "/nutrition" },
   { label: "Projects", href: "/work" },
   { label: "About", href: "/about" },
   { label: "Start Project", href: "/contact" },

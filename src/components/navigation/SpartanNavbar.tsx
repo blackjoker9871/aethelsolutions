@@ -5,6 +5,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const NAV_LINKS = [
+  { label: "IT & Consultancy", href: "/it-consultancy" },
+  { label: "Nutrition", href: "/nutrition" },
   { label: "Projects", href: "/work" },
   { label: "About", href: "/about" },
 ];
@@ -51,6 +53,8 @@ export function SpartanNavbar() {
           <nav className="hidden md:flex items-center gap-1.5 lg:gap-2" aria-label="Primary Navigation">
             {NAV_LINKS.map((link) => {
               const isActive =
+                (link.href === "/it-consultancy" && pathname?.startsWith("/it-consultancy")) ||
+                (link.href === "/nutrition" && pathname?.startsWith("/nutrition")) ||
                 (link.href === "/work" &&
                   (pathname?.startsWith("/work") || pathname?.startsWith("/projects"))) ||
                 (link.href === "/about" && pathname?.startsWith("/about"));
