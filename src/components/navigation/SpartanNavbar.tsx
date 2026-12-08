@@ -15,6 +15,7 @@ export function SpartanNavbar() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const isNutritionTheme = pathname?.startsWith("/nutrition");
 
   useEffect(() => {
     const handleScroll = () => {
@@ -29,7 +30,11 @@ export function SpartanNavbar() {
     <>
       {/* ✦ FULL-WIDTH TOP BAR: SOLID BACKGROUND SO NO CONTENT EVER SHOWS BEHIND IT ✦ */}
       <header
-        className={`fixed top-0 inset-x-0 z-50 w-full bg-[#eef0f2] border-b border-black/[0.08] transition-shadow duration-300 ${
+        className={`fixed top-0 inset-x-0 z-50 w-full border-b transition-colors transition-shadow duration-300 ${
+          isNutritionTheme
+            ? "bg-[#f5f4ee] border-[#163024]/10"
+            : "bg-[#eef0f2] border-black/[0.08]"
+        } ${
           scrolled ? "shadow-[0_4px_20px_rgba(0,0,0,0.04)]" : ""
         }`}
       >
@@ -64,7 +69,11 @@ export function SpartanNavbar() {
                   href={link.href}
                   className={`text-[13.5px] lg:text-[14px] font-medium px-3.5 py-1.5 rounded-full transition-all ${
                     isActive
-                      ? "bg-[#1a1a1a] text-white"
+                      ? isNutritionTheme
+                        ? "bg-[#163024] text-white"
+                        : "bg-[#1a1a1a] text-white"
+                      : isNutritionTheme
+                      ? "text-[#495e52] hover:text-[#163024] hover:bg-[#163024]/[0.05]"
                       : "text-neutral-600 hover:text-black hover:bg-black/[0.04]"
                   }`}
                 >
@@ -78,7 +87,11 @@ export function SpartanNavbar() {
           <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
             <Link
               href="/contact"
-              className="inline-flex items-center gap-1.5 sm:gap-2 bg-[#1a1a1a] hover:bg-black text-white px-3.5 sm:px-5 py-1.5 sm:py-2 rounded-full text-[12.5px] sm:text-[13.5px] font-semibold whitespace-nowrap transition-all shadow-xs hover:shadow-md group cursor-pointer"
+              className={`inline-flex items-center gap-1.5 sm:gap-2 text-white px-3.5 sm:px-5 py-1.5 sm:py-2 rounded-full text-[12.5px] sm:text-[13.5px] font-semibold whitespace-nowrap transition-all shadow-xs hover:shadow-md group cursor-pointer ${
+                isNutritionTheme
+                  ? "bg-[#163024] hover:bg-[#0f2219]"
+                  : "bg-[#1a1a1a] hover:bg-black"
+              }`}
             >
               <span className="text-[10px] text-white/80 group-hover:scale-110 transition-transform">
                 ✦
@@ -113,7 +126,13 @@ export function SpartanNavbar() {
 
         {/* ✦ MOBILE MENU DROPDOWN (FULL WIDTH SLIDE-DOWN) ✦ */}
         {mobileMenuOpen && (
-          <div className="md:hidden w-full border-t border-black/[0.06] bg-[#eef0f2] px-6 py-6 flex flex-col gap-4 animate-in fade-in slide-in-from-top-2 duration-200">
+          <div
+            className={`md:hidden w-full border-t px-6 py-6 flex flex-col gap-4 animate-in fade-in slide-in-from-top-2 duration-200 ${
+              isNutritionTheme
+                ? "border-[#163024]/10 bg-[#f5f4ee]"
+                : "border-black/[0.06] bg-[#eef0f2]"
+            }`}
+          >
             {NAV_LINKS.map((link) => (
               <Link
                 key={link.label}

@@ -20,11 +20,26 @@ const ESSENTIAL_LEGAL_LINKS = [
   { label: "Grievance Redressal", href: "/grievance" },
 ];
 
-export function StudioFooter() {
+interface StudioFooterProps {
+  theme?: "monochrome" | "nutrition";
+}
+
+export function StudioFooter({ theme = "monochrome" }: StudioFooterProps) {
+  const isNutrition = theme === "nutrition";
   return (
-    <footer className="w-full bg-[#eef0f2] text-[#1a1a1a] border-t border-black/[0.08] pt-16 sm:pt-20 pb-10 sm:pb-12 select-none">
+    <footer
+      className={`w-full border-t pt-16 sm:pt-20 pb-10 sm:pb-12 select-none ${
+        isNutrition
+          ? "bg-[#f5f4ee] text-[#163024] border-[#163024]/10"
+          : "bg-[#eef0f2] text-[#1a1a1a] border-black/[0.08]"
+      }`}
+    >
       <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-14">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-12 pb-14 border-b border-black/[0.08]">
+        <div
+          className={`grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-12 pb-14 border-b ${
+            isNutrition ? "border-[#163024]/10" : "border-black/[0.08]"
+          }`}
+        >
           {/* Brand & Direct Enquiry */}
           <div className="md:col-span-5 flex flex-col justify-between gap-6">
             <div>
@@ -54,14 +69,22 @@ export function StudioFooter() {
             <div className="flex flex-wrap items-center gap-3">
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-2 rounded-full bg-[#1a1a1a] hover:bg-black text-white px-4 py-2 text-[12px] font-mono uppercase tracking-[0.12em] font-semibold transition-colors"
+                className={`inline-flex items-center gap-2 rounded-full text-white px-4 py-2 text-[12px] font-mono uppercase tracking-[0.12em] font-semibold transition-colors ${
+                  isNutrition
+                    ? "bg-[#163024] hover:bg-[#0f2219]"
+                    : "bg-[#1a1a1a] hover:bg-black"
+                }`}
               >
                 <span>Start a Project</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />
               </Link>
               <a
                 href="mailto:aethel.officialdesk@gmail.com"
-                className="inline-flex items-center rounded-full bg-white border border-black/[0.08] hover:border-black/20 px-4 py-2 text-[12px] font-mono text-neutral-700 hover:text-[#1a1a1a] transition-colors"
+                className={`inline-flex items-center rounded-full bg-white border px-4 py-2 text-[12px] font-mono transition-colors ${
+                  isNutrition
+                    ? "border-[#163024]/15 text-[#3f5348] hover:text-[#163024] hover:border-[#163024]/30"
+                    : "border-black/[0.08] hover:border-black/20 text-neutral-700 hover:text-[#1a1a1a]"
+                }`}
               >
                 aethel.officialdesk@gmail.com
               </a>
