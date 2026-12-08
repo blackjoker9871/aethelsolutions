@@ -2,13 +2,19 @@ import React from "react";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 
-const EXPLORE_LINKS = [
-  { label: "Aethel Hub", href: "/" },
+const IT_EXPLORE_LINKS = [
   { label: "IT & Consultancy", href: "/it-consultancy" },
-  { label: "Nutrition & Dietetics", href: "/nutrition" },
   { label: "Projects", href: "/work" },
   { label: "About", href: "/about" },
   { label: "Start Project", href: "/contact" },
+  { label: "Aethel Hub", href: "/" },
+];
+
+const NUTRITION_EXPLORE_LINKS = [
+  { label: "Nutrition & Dietetics", href: "/nutrition" },
+  { label: "About", href: "/about" },
+  { label: "Early Access", href: "/contact" },
+  { label: "Aethel Hub", href: "/" },
 ];
 
 const ESSENTIAL_LEGAL_LINKS = [
@@ -26,6 +32,7 @@ interface StudioFooterProps {
 
 export function StudioFooter({ theme = "monochrome" }: StudioFooterProps) {
   const isNutrition = theme === "nutrition";
+  const exploreLinks = isNutrition ? NUTRITION_EXPLORE_LINKS : IT_EXPLORE_LINKS;
   return (
     <footer
       className={`w-full border-t pt-16 sm:pt-20 pb-10 sm:pb-12 select-none ${
@@ -97,7 +104,7 @@ export function StudioFooter({ theme = "monochrome" }: StudioFooterProps) {
               // Navigation
             </div>
             <nav aria-label="Footer Navigation" className="flex flex-col gap-2.5">
-              {EXPLORE_LINKS.map((link) => (
+              {exploreLinks.map((link) => (
                 <Link
                   key={link.href}
                   href={link.href}

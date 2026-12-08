@@ -4,11 +4,16 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-const NAV_LINKS = [
-  { label: "IT & Consultancy", href: "/it-consultancy" },
-  { label: "Nutrition", href: "/nutrition" },
+const IT_NAV_LINKS = [
+  { label: "Overview", href: "/it-consultancy" },
   { label: "Projects", href: "/work" },
   { label: "About", href: "/about" },
+];
+
+const NUTRITION_NAV_LINKS = [
+  { label: "Nutrition", href: "/nutrition" },
+  { label: "About", href: "/about" },
+  { label: "Switch Industry", href: "/" },
 ];
 
 export function SpartanNavbar() {
@@ -17,6 +22,7 @@ export function SpartanNavbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const isShowPage = pathname === "/";
   const isNutritionTheme = pathname?.startsWith("/nutrition");
+  const navLinks = isNutritionTheme ? NUTRITION_NAV_LINKS : IT_NAV_LINKS;
 
   useEffect(() => {
     const handleScroll = () => {
@@ -62,7 +68,7 @@ export function SpartanNavbar() {
 
           {/* CENTER: DESKTOP NAVIGATION LINKS */}
           <nav className="hidden md:flex items-center gap-1.5 lg:gap-2" aria-label="Primary Navigation">
-            {NAV_LINKS.map((link) => {
+            {navLinks.map((link) => {
               const isActive =
                 (link.href === "/it-consultancy" && pathname?.startsWith("/it-consultancy")) ||
                 (link.href === "/nutrition" && pathname?.startsWith("/nutrition")) ||
@@ -102,7 +108,7 @@ export function SpartanNavbar() {
               <span className="text-[10px] text-white/80 group-hover:scale-110 transition-transform">
                 ✦
               </span>
-              <span>Start Project</span>
+              <span>{isNutritionTheme ? "Early Access" : "Start Project"}</span>
             </Link>
 
             {/* Mobile Hamburger Toggle */}
@@ -139,7 +145,7 @@ export function SpartanNavbar() {
                 : "border-black/[0.06] bg-[#eef0f2]"
             }`}
           >
-            {NAV_LINKS.map((link) => (
+            {navLinks.map((link) => (
               <Link
                 key={link.label}
                 href={link.href}
