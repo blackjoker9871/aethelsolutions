@@ -30,14 +30,14 @@ export function StudioFooter({ theme = "monochrome" }: StudioFooterProps) {
     <footer
       className={`w-full border-t pt-16 sm:pt-20 pb-10 sm:pb-12 select-none ${
         isNutrition
-          ? "bg-[#f5f4ee] text-[#163024] border-[#163024]/10"
+          ? "bg-[#f3ede2] text-[#3b281e] border-[#3b281e]/12"
           : "bg-[#eef0f2] text-[#1a1a1a] border-black/[0.08]"
       }`}
     >
       <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-14">
         <div
           className={`grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-12 pb-14 border-b ${
-            isNutrition ? "border-[#163024]/10" : "border-black/[0.08]"
+            isNutrition ? "border-[#3b281e]/12" : "border-black/[0.08]"
           }`}
         >
           {/* Brand & Direct Enquiry */}
@@ -71,7 +71,7 @@ export function StudioFooter({ theme = "monochrome" }: StudioFooterProps) {
                 href="/contact"
                 className={`inline-flex items-center gap-2 rounded-full text-white px-4 py-2 text-[12px] font-mono uppercase tracking-[0.12em] font-semibold transition-colors ${
                   isNutrition
-                    ? "bg-[#163024] hover:bg-[#0f2219]"
+                    ? "bg-[#6b422b] hover:bg-[#573420]"
                     : "bg-[#1a1a1a] hover:bg-black"
                 }`}
               >
@@ -82,7 +82,7 @@ export function StudioFooter({ theme = "monochrome" }: StudioFooterProps) {
                 href="mailto:aethel.officialdesk@gmail.com"
                 className={`inline-flex items-center rounded-full bg-white border px-4 py-2 text-[12px] font-mono transition-colors ${
                   isNutrition
-                    ? "border-[#163024]/15 text-[#3f5348] hover:text-[#163024] hover:border-[#163024]/30"
+                    ? "border-[#3b281e]/15 text-[#5e483c] hover:text-[#3b281e] hover:border-[#3b281e]/35"
                     : "border-black/[0.08] hover:border-black/20 text-neutral-700 hover:text-[#1a1a1a]"
                 }`}
               >

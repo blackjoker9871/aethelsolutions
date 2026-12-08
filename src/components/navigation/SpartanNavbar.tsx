@@ -38,7 +38,7 @@ export function SpartanNavbar() {
       <header
         className={`fixed top-0 inset-x-0 z-50 w-full border-b transition-colors transition-shadow duration-300 ${
           isNutritionTheme
-            ? "bg-[#f5f4ee] border-[#163024]/10"
+            ? "bg-[#f3ede2] border-[#3b281e]/12"
             : "bg-[#eef0f2] border-black/[0.08]"
         } ${
           scrolled ? "shadow-[0_4px_20px_rgba(0,0,0,0.04)]" : ""
@@ -76,10 +76,10 @@ export function SpartanNavbar() {
                   className={`text-[13.5px] lg:text-[14px] font-medium px-3.5 py-1.5 rounded-full transition-all ${
                     isActive
                       ? isNutritionTheme
-                        ? "bg-[#163024] text-white"
+                        ? "bg-[#3b281e] text-[#faf6ef]"
                         : "bg-[#1a1a1a] text-white"
                       : isNutritionTheme
-                      ? "text-[#495e52] hover:text-[#163024] hover:bg-[#163024]/[0.05]"
+                      ? "text-[#7a5d4e] hover:text-[#3b281e] hover:bg-[#3b281e]/[0.06]"
                       : "text-neutral-600 hover:text-black hover:bg-black/[0.04]"
                   }`}
                 >
@@ -95,7 +95,7 @@ export function SpartanNavbar() {
               href="/contact"
               className={`inline-flex items-center gap-1.5 sm:gap-2 text-white px-3.5 sm:px-5 py-1.5 sm:py-2 rounded-full text-[12.5px] sm:text-[13.5px] font-semibold whitespace-nowrap transition-all shadow-xs hover:shadow-md group cursor-pointer ${
                 isNutritionTheme
-                  ? "bg-[#163024] hover:bg-[#0f2219]"
+                  ? "bg-[#6b422b] hover:bg-[#573420]"
                   : "bg-[#1a1a1a] hover:bg-black"
               }`}
             >
@@ -135,7 +135,7 @@ export function SpartanNavbar() {
           <div
             className={`md:hidden w-full border-t px-6 py-6 flex flex-col gap-4 animate-in fade-in slide-in-from-top-2 duration-200 ${
               isNutritionTheme
-                ? "border-[#163024]/10 bg-[#f5f4ee]"
+                ? "border-[#3b281e]/12 bg-[#f3ede2]"
                 : "border-black/[0.06] bg-[#eef0f2]"
             }`}
           >

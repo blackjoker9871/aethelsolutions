@@ -25,7 +25,7 @@ export default function NutritionPage() {
   ]);
 
   return (
-    <main id="main-content" className="w-full min-h-screen bg-[#f5f4ee] flex flex-col justify-between">
+    <main id="main-content" className="w-full min-h-screen bg-[#f3ede2] flex flex-col justify-between">
       <JsonLd data={breadcrumbSchema} />
       <NutritionLaunchPage />
       <StudioFooter theme="nutrition" />
